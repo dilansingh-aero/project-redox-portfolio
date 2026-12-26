@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Project Redox 2 uses invented data to show how repeated measurements and cell lineage affect drug-response statistics. No biological findings are reported.">
+  <meta name="theme-color" content="#102a3a">
+  <title>Project Redox 2 | Synthetic methods for drug-response research</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">R<span>2</span></span><span>PROJECT <br>REDOX 2</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#question">Question</a>
+      <a href="#methods">Methods</a>
+      <a href="#findings">Simulations</a>
+      <a href="#outputs">Portfolio</a>
+    </nav>
+    <span class="header-status">SYNTHETIC DATA ONLY</span>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero section-wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> COMPUTATIONAL CANCER PHARMACOLOGY</p>
+        <h1 id="hero-title">What counts as evidence in a drug screen?</h1>
+        <p class="hero-lede">Project Redox 2 uses invented data to show how repeated measurements and cell lineage can distort estimates of drug response.</p>
+        <p class="evidence"><strong>All results are synthetic.</strong> We have no biological findings about NRF2 and drug response.</p>
+        <a class="button" href="#findings">Explore the simulations <span aria-hidden="true">↓</span></a>
+      </div>
+      <aside class="hero-note" aria-label="Synthetic example">
+        <p class="eyebrow">SYNTHETIC EXAMPLE &nbsp; / &nbsp; 01</p>
+        <p class="hero-note-title">96 measurements.<br>12 independent models.</p>
+        <div class="samples" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <p>Each box represents one simulated cell model. The eight dots inside it are correlated repeats of the same model.</p>
+        <a href="#repeats">What happens if we count every dot? <span aria-hidden="true">↓</span></a>
+      </aside>
+      <div class="hero-grid" aria-hidden="true"></div>
+    </section>
+    <div class="quick-facts section-wrap" role="group" aria-label="Project at a glance">
+      <div><span class="fact-value">14</span><span class="fact-label">genes in the published NRF2 signature</span></div>
+      <div><span class="fact-value">4</span><span class="fact-label">candidate compounds in the proposal</span></div>
+      <div><span class="fact-value">47</span><span class="fact-label">synthetic software tests passed</span></div>
+      <div><span class="fact-value">0</span><span class="fact-label">real NRF2–drug associations tested</span></div>
+    </div>
+
+    <section class="section-wrap content-section" id="question" aria-labelledby="question-title">
+      <div class="section-heading">
+        <p class="eyebrow">01 / RESEARCH QUESTION</p>
+        <h2 id="question-title">What can a simulation tell us?</h2>
+        <p>We tested how statistics behave when we know which relationships went into the data. Whether a relationship exists in cancer cells remains an open question.</p>
+      </div>
+      <div class="question-grid">
+        <article class="question-card completed">
+          <span class="card-kicker">COMPLETED · SYNTHETIC METHODS</span>
+          <h3>Can a drug response appear related to a score even when the simulation puts no link within each group?</h3>
+          <p>Yes. We gave four simulated groups different average scores and responses. Pooling the groups produced a correlation that nearly disappeared after we removed the group averages.</p>
+          <p class="card-foot"><a href="#lineage">See the lineage example <span aria-hidden="true">↓</span></a></p>
+        </article>
+        <article class="question-card proposed">
+          <span class="card-kicker">PROPOSED · EMPIRICAL STUDY ON HOLD</span>
+          <h3>Within cancer cell lineages, is an NRF2 gene-expression score associated with response to any of four candidate drugs?</h3>
+          <p>The study is unapproved. Data permissions, compound identities, usable model counts and statistical choices remain unresolved. A lineage groups models by their tissue or cell of origin.</p>
+          <p class="card-foot"><a href="#limits">What the study would require <span aria-hidden="true">↓</span></a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="journey-band" id="methods" aria-labelledby="methods-title">
+      <div class="section-wrap content-section">
+        <div class="section-heading">
+          <p class="eyebrow">02 / METHODS</p>
+          <h2 id="methods-title">How the prototype works</h2>
+          <p>We tested the score formula separately on invented gene-expression values. The simulations below generated one score directly for each model. They never measured NRF2 activity.</p>
+        </div>
+        <div class="method-layout">
+          <div class="method-copy">
+            <article class="method-item"><span class="method-number">A</span><div>
+              <h3>Check the arithmetic</h3>
+              <p>The prototype uses the 14 genes identified by <a href="#sources">Luo and colleagues</a>. It standardises each value using the mean and sample standard deviation of a specified reference group, then averages the 14 values with equal weight.</p>
+              <p class="inline-equation">Score = sum of 14 gene z-scores / 14</p>
+              <p>Only complete reference rows contribute. A model missing any required value gets no score. The expression scale and reference population for future research remain open.</p>
+            </div></article>
+            <article class="method-item"><span class="method-number">B</span><div>
+              <h3>Count independent models</h3>
+              <p>For a given compound and assay, each accepted cell model contributes at most one observation. Additional wells or repeated measurements of that model do not increase the independent sample count.</p>
+            </div></article>
+            <article class="method-item"><span class="method-number">C</span><div>
+              <h3>Compare models within lineages</h3>
+              <p>For each compound, ordinary least squares regression gives each lineage its own intercept and estimates a common slope. The slope measures change in response per one raw score unit. The prototype flags cases where the data cannot support an estimate.</p>
+            </div></article>
+            <article class="method-item"><span class="method-number">D</span><div>
+              <h3>Account for four tests</h3>
+              <p>Each fit uses models with a score and a response for that compound. Holm’s procedure adjusts for testing four hypotheses together. An unavailable test stays in the family with a value of 1 for the adjustment and no reported result.</p>
+            </div></article>
+          </div>
+          <aside class="method-rail">
+            <p class="eyebrow">SYNTHETIC SCORE CHECK</p>
+            <p class="rail-value">1/14</p>
+            <p>When we increased one gene value by one reference standard deviation and held the other 13 fixed, the score rose by exactly one fourteenth.</p>
+            <hr>
+            <p class="rail-label">Interpretation</p>
+            <p>This checks the weighting in the software. It tells us nothing about how a real cell would respond to a drug.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="findings-section" id="findings" aria-labelledby="findings-title">
+      <div class="section-wrap content-section">
+        <div class="section-heading light-heading">
+          <p class="eyebrow">03 / SYNTHETIC RESULTS</p>
+          <h2 id="findings-title">Where the design changes the answer</h2>
+          <p>Every number below comes from invented data. These examples provide no biological evidence or power estimate for a real study.</p>
+        </div>
+        <div class="metric-grid">
+          <article id="repeats" class="metric-card">
+            <h3 class="metric-label">01 / FALSE POSITIVES</h3>
+            <p class="metric-value">48.83% <span>vs</span> 5.07%</p>
+            <p>In 3,000 simulations with no true effect, treating all 96 rows as independent gave 1,465 false positives. Using 12 model means gave 152. We used a 5% significance threshold.</p>
+          </article>
+          <article id="lineage" class="metric-card">
+            <h3 class="metric-label">02 / LINEAGE</h3>
+            <p class="metric-value">0.6417 <span>→</span> 0.0526</p>
+            <p>In one sample of 400 simulated models, the pooled Pearson correlation fell after subtracting each lineage’s means from both variables. This example uses residual correlation.</p>
+          </article>
+          <article class="metric-card">
+            <h3 class="metric-label">03 / MULTIPLE TESTS</h3>
+            <p class="metric-value">5.12%</p>
+            <p>In 256 of 5,000 simulations with all four effects set to zero, at least one Pearson test passed the Holm threshold. These tests omit lineage. The earlier run gave 5.08%.</p>
+          </article>
+          <article class="metric-card">
+            <h3 class="metric-label">04 / PRECISION</h3>
+            <p class="metric-value">0.5111 <span>→</span> 2.7725</p>
+            <p>With 100 simulated models, less score variation within each lineage widened the average 95% confidence interval for the first outcome’s slope.</p>
+          </article>
+        </div>
+        <div class="figure-grid">
+          <figure>
+            <a href="assets/figures/synthetic_design_cautions.png">
+              <img width="3334" height="1525" src="assets/figures/synthetic_design_cautions.png" alt="Synthetic false-positive rates of 48.83% and 5.07%, and correlations of 0.6417 pooled and 0.0526 after centring within lineages.">
+              <span>Open figure 1 at full size <span aria-hidden="true">↗</span></span>
+            </a>
+            <figcaption><strong>Figure 1.</strong> Counting repeats and pooling lineages in two synthetic examples. The dashed line marks the 5% threshold.</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/figures/lineage_adjusted_precision_synthetic.png">
+              <img width="3184" height="1654" src="assets/figures/lineage_adjusted_precision_synthetic.png" alt="Synthetic interval widths of 0.5111, 2.7725 and 0.8232 with corresponding Holm rejection rates of 41.8%, 2.4% and 14.8%.">
+              <span>Open figure 2 at full size <span aria-hidden="true">↗</span></span>
+            </a>
+            <figcaption><strong>Figure 2.</strong> Synthetic regression scenarios. Read interval width on the left axis and rejection probability on the right. Whiskers show one Monte Carlo standard error.</figcaption>
+          </figure>
+        </div>
+        <details>
+          <summary>Simulation settings and uncertainty</summary>
+          <p>Monte Carlo standard errors (MCSEs) describe how much a simulation estimate may fluctuate across runs. They do not measure uncertainty about a biological effect.</p>
+          <h3>Repeated measurements and lineage</h3>
+          <p>Each of 12 models had eight Gaussian repeats with within-model correlation 0.8. The two-sided Pearson tests used p &lt; 0.05 (seed 13). The false-positive fractions had MCSEs of 0.0091 for all rows and 0.0040 for model means. In the separate correlation example, four lineages each had 100 models with independent within-group Gaussian noise and different group means (seed 20261215).</p>
+          <h3>Four Pearson tests</h3>
+          <p>Each run started with 100 models, four outcomes, residual correlation 0.4 and random missingness of 5%, 10%, 20% and 15%. The family threshold was 0.05. Using seed 20261215, the clean run gave 0.0512 (MCSE 0.00312) and the earlier run gave 0.0508 (MCSE 0.00311). The estimates agree to about 5%, but the exact values did not reproduce across environments.</p>
+          <h3>Lineage-adjusted regression</h3>
+          <p>Each scenario used 500 runs, the same missingness rates, residual correlation 0.35 and a slope of 0.30 for the first outcome and zero for the other three. Intervals use conventional ordinary least squares standard errors and the Student t distribution. The values below apply to the first outcome. The ± values give one MCSE.</p>
+          <ul>
+            <li><strong>100 models, ordinary spread</strong> (seed 25). Mean width 0.5111 ± 0.0026. Holm rejection fraction 0.418 ± 0.0221.</li>
+            <li><strong>100 models, low spread</strong> (seed 23). Mean width 2.7725 ± 0.0143. Holm rejection fraction 0.024 ± 0.0068.</li>
+            <li><strong>40 models, ordinary spread</strong> (seed 24). Mean width 0.8232 ± 0.0065. Holm rejection fraction 0.148 ± 0.0159.</li>
+          </ul>
+          <p>The four lineage sizes were 40, 30, 20 and 10 in the larger scenarios and 20, 10, 6 and 4 in the smaller one. That comparison changes both sample size and lineage mix. The within-lineage score standard deviations were 1.0, 0.8, 0.6 and 0.4 for ordinary spread and 0.18, 0.14, 0.11 and 0.08 for low spread.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section-wrap content-section" id="outputs" aria-labelledby="outputs-title">
+      <div class="section-heading">
+        <p class="eyebrow">04 / PORTFOLIO</p>
+        <h2 id="outputs-title">Reports and source code</h2>
+        <p>A fresh Python 3.12 environment passed 47 focused synthetic tests. We regenerated both figures twice and checked the displayed values. An independent calculation verified the chart statistics. The separate Pearson simulation varied slightly, as reported above.</p>
+      </div>
+      <div class="output-grid">
+        <a class="output-card" href="reports/synthetic-methods.pdf">
+          <span class="output-type">PDF · 4 PAGES</span>
+          <h3>Synthetic methods manuscript</h3>
+          <p>Unreviewed portfolio edition with assumptions, figures, uncertainty and the reproducibility check.</p>
+          <span class="output-link">Read the manuscript <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="output-card" href="reports/summer-research.pdf">
+          <span class="output-type">PDF · 3 PAGES</span>
+          <h3>Summer AI research report</h3>
+          <p>A plain-language account of the project, the role of AI and what we learned from the simulations.</p>
+          <span class="output-link">Read the report <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="output-card" href="https://github.com/dilansingh-aero/project-redox-portfolio/tree/main/showcase" rel="noreferrer">
+          <span class="output-type">GITHUB · MIT LICENSE</span>
+          <h3>Synthetic code showcase</h3>
+          <p>Inspect the score, simulations, regression and tests. Run the examples with the documented Python versions.</p>
+          <span class="output-link">View the code <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+      <div class="limits-grid" id="sources">
+        <div>
+          <h3>Published background</h3>
+          <p>Luo et al. (2024) described the 14-gene NRF2 signature (DOI 10.1089/ars.2023.0409, PMID 39028025). We checked the gene list and scoring arithmetic against the <a href="https://github.com/gluo30/NRF2-/tree/c0dba7a73ef0e1480799721d55d7a045abdb3d83" rel="noreferrer">authors’ materials</a>. The proposed four-compound analysis remains untested.</p>
+        </div>
+        <div>
+          <h3>Project Redox 2 · AI disclosure</h3>
+          <p>AI tools assisted with coding, synthetic tests, review, writing and site preparation. The portfolio includes an unreviewed synthetic methods manuscript. We claim no institutional endorsement and offer no clinical guidance.</p>
+        </div>
+      </div>
+    </section>
+    <section class="repro-band" id="limits" aria-labelledby="limits-title">
+      <div class="section-wrap repro-layout">
+        <div>
+          <p class="eyebrow">05 / LIMITATIONS</p>
+          <h2 id="limits-title">Before testing real drug responses</h2>
+        </div>
+        <div>
+          <p>These simulations assume simple noise patterns and random missingness. They cannot tell us which drugs work, what sample size a real screen needs or whether the proposed association exists.</p>
+          <ul class="check-list">
+            <li>Confirm data rights, compound identities and the number of eligible models.</li>
+            <li>Choose an expression scale, a reference group and a response measure.</li>
+            <li>Obtain qualified scientific and statistical review and separate approval for empirical work.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p><strong>Project Redox 2</strong> · 26 December 2026<br>Text and figures · All rights reserved</p>
+    <p>No site analytics or tracking scripts. GitHub Pages logs IP addresses for security.</p>
+    <a class="back-top" href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
